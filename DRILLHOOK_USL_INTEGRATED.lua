@@ -4860,9 +4860,9 @@ task.delay(0.4, function()
 end)
 
 
--- Scope the integrated USL module separately to avoid exhausting
--- Drillhook's chunk-level Luau local-register budget.
-do
+-- Execute the integrated module in its own function scope. This isolates
+-- its locals from Drillhook's already-large top-level UI/runtime chunk.
+local function runIntegratedUSL()
 --[[
 ======================================================================
                   UNIVERSAL SKIN LAB v2.3 INTEGRATED
@@ -7147,3 +7147,5 @@ log("====================================")
 setStatus(State.Enabled and "SAVED LOADOUTS RESTORED" or "READY - SELECT WEAPON")
 log("Skinchanger tab initialization complete.", "SUCCESS")
 end
+
+runIntegratedUSL()
