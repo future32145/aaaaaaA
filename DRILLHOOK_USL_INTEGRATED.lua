@@ -5019,6 +5019,7 @@ local State = {
     Category = "All",
     SelectedWeapon = nil,
     SelectedSkin = nil,
+    SelectedKnifeTune = "Bayonet",
     VariantIndex = 1,
 
     Overlay = nil,
